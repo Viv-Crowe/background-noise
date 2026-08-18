@@ -36,6 +36,19 @@ whichever ran last winning. They now write separate CSVs. Their row builders
 (`app_rows` and `to_rows`) are still line-for-line equivalent — worth merging
 if either one changes.
 
+## What is in the repo, and what isn't
+
+`raw_data.md` — the manual check-in log — is tracked. Everything under
+`raw_data/` is not: the ActivityWatch laptop export carries a `title` column
+that leaks document names, URLs and message subjects, and the phone JSON and
+`jelly_star_*.csv` timelines record which app was open minute by minute.
+`security-register.md` sets the rule: ship derived metrics, never the source.
+
+So a fresh clone can run the manual-data half of the pipeline — stages 2a, 2b
+and 3 — straight away. Stages 2c, 2d and 4 need the activity exports put back
+into `raw_data/` by hand. The derived signals in `renders/sound/` are tracked;
+they are envelope levels and unlock offsets, with no app names in them.
+
 ## Stage 2 — processing
 
 Plots that describe the logged data. Nothing downstream depends on them.
