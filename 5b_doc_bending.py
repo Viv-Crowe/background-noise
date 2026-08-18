@@ -22,7 +22,7 @@ move on its own.
 Square, black and white, transparent ground -- same style as the sine
 diagram, so the two sit together on a page.
 
-    uv run 5c_doc_bending.py
+    uv run 5b_doc_bending.py
 """
 
 from __future__ import annotations

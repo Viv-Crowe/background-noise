@@ -16,7 +16,7 @@ that constraint is doing useful work here, and the split is honest:
 | `parse_laptop_activity.py` | for a summary | `2d`, `4a` |
 | `parse_phone_sessions.py` | to write the sessions CSV | `2c` |
 
-`5b_doc_envelope_stages.py` needs `4a_compose_sound.py`, which *is* numbered —
+`5a_doc_envelope_stages.py` needs `4a_compose_sound.py`, which *is* numbered —
 it loads it through `importlib` and says so at the import.
 
 ## Stage 1 — collection
@@ -86,16 +86,20 @@ Diagrams for the report. These explain the method rather than showing data,
 which is why they're separated from the stage-2 plots.
 
 ```
-5a_doc_pipeline_strip.py    -> renders/diagrams/pipeline_strip.svg
-5b_doc_envelope_stages.py   -> renders/diagrams/envelope_stages.{png,svg}
-5c_doc_bending.py           -> renders/diagrams/bending.{png,svg}
-5d_doc_sine_wave.py         -> renders/diagrams/sine_diagram.{png,svg}
+5a_doc_envelope_stages.py   -> renders/diagrams/envelope_stages.{png,svg}
+5b_doc_bending.py           -> renders/diagrams/bending.{png,svg}
+5c_doc_sine_wave.py         -> renders/diagrams/sine_diagram.{png,svg}
 ```
+
+`_doc_pipeline_strip.py` also lives here but is kept out of the repo, so it
+carries no number and sits outside the run order. It is self-contained — it
+draws the strip from constants in its own file and reads nothing the other
+stages produce, so its absence breaks nothing.
 
 ## A note on the near-duplicates
 
-`close_gaps` / `lag` / `slew` appear in `4a`, `4c` and `5a` and look like
+`close_gaps` / `lag` / `slew` appear in `4a`, `4c` and `_doc_pipeline_strip` and look like
 copy-paste. They aren't: `4a` edits run-lengths, `4c` mirrors TouchDesigner's
-blur-then-threshold nodes, and `5a` is a dependency-free version for the
+blur-then-threshold nodes, and the strip is a dependency-free version for the
 diagram. Collapsing them would change the output. Each says so in its
 docstring.

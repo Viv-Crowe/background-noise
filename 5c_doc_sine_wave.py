@@ -26,7 +26,7 @@ line.
 Black and white only, on a transparent ground so it can drop straight into
 the report; every word is grey so the wave stays the loudest thing on it.
 
-    uv run 5d_doc_sine_wave.py
+    uv run 5c_doc_sine_wave.py
 """
 
 from __future__ import annotations

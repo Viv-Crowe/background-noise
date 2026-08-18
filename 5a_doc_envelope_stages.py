@@ -24,7 +24,7 @@ Everything is imported from 4a_compose_sound rather than restated, so this can
 only draw what the pipeline actually does. Change a rise time there and this
 redraws to match; there is no second copy of the numbers to drift.
 
-    uv run 5b_doc_envelope_stages.py
+    uv run 5a_doc_envelope_stages.py
 """
 
 from __future__ import annotations
